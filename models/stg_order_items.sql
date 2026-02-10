@@ -6,10 +6,11 @@ SELECT
     o.order_date,
     CAST(od.quantity AS INT64) * CAST(p.unit_price AS FLOAT64) AS line_item_revenue
 FROM
-    `order_details` AS od
+    in_c_fake_company_data.order_details AS od
 JOIN
-    `orders` AS o ON od.order_id = o.order_id
+    in_c_fake_company_data.orders AS o ON od.order_id = o.order_id
 JOIN
-    `products` AS p ON od.product_id = p.product_id
+    in_c_fake_company_data.products AS p ON od.product_id = p.product_id
 WHERE
+
     o.status != 'canceled'
